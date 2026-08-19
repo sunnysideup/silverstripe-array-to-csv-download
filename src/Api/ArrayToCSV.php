@@ -209,7 +209,7 @@ class ArrayToCSV extends ModelData
                 $this->headers = array_combine($keys, $keys);
             }
 
-            fputcsv($file, $this->headers, ',', '"');
+            fputcsv($file, $this->headers, ',', '"', "\\");
         }
 
         foreach ($this->array as $row) {
@@ -222,7 +222,7 @@ class ArrayToCSV extends ModelData
                 }
             }
 
-            fputcsv($file, $newRow, ',', '"');
+            fputcsv($file, $newRow, ',', '"', "\\");
         }
 
         fclose($file);
