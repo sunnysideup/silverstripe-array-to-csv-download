@@ -241,18 +241,17 @@ class ArrayToCSV extends ModelData
         if ($timeChange < $maxCacheAge) {
             $this->createFile();
         }
-
         if ($this->hiddenFile) {
             if ($returnLinkOnly) {
                 return '/downloadcsv/download/'.$this->fileName;
-            } else {
-                return HTTPRequest::send_file(file_get_contents($path), $this->fileName, 'text/csv');
             }
-        } elseif ($returnLinkOnly) {
-            return $this->getFileUrl();
-        } else {
-            return $this->controller->redirect($this->getFileUrl());
+            return HTTPRequest::send_file(file_get_contents($path), $this->fileName, 'text/csv');
         }
+
+        if ($returnLinkOnly) {
+            return $this->getFileUrl();
+        }
+        return $this->controller->redirect($this->getFileUrl());
     }
 
     protected function getFileUrl(): string
