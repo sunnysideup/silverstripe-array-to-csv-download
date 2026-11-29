@@ -24,9 +24,12 @@ class HiddenDownloader extends Controller
             return Security::permissionFailure($this);
         }
 
-        $fileName = $this->request->param('ID').'.csv';
+        $fileName = basename((string) $request->param('ID')).'.csv';
         $hiddenDownloadDir = Config::inst()->get(ArrayToCSV::class, 'hidden_download_dir') ?: '_csv_download_dir';
         $path = Controller::join_links(Director::baseFolder(), $hiddenDownloadDir, $fileName);
+        if (! is_file($path)) {
+            return $this->httpError(404);
+        }
         return HTTPRequest::send_file(file_get_contents($path), $fileName, 'text/csv');
     }
 }
